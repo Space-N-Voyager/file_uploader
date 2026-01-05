@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File upload form</title>
+</head>
+<body>
+
+<h2>Upload File</h2>
+
+<form id="uploadForm" method="POST" enctype="multipart/form-data">
+  <input type="file" name="file" required />
+
+  <select id="folderSelect" required>
+    <option value="">Select folder</option>
+    <% folders.forEach(folder => { %>
+      <option value="<%= folder.id %>">
+        <%= folder.name %>
+      </option>
+    <% }) %>
+  </select>
+
+  <button type="submit">Upload</button>
+</form>
+
+<script>
+  const form = document.getElementById("uploadForm");
+  const folderSelect = document.getElementById("folderSelect");
+
+  folderSelect.addEventListener("change", () => {
+    const folderId = folderSelect.value;
+
+    if (folderId) {
+      form.action = `/fileupload/${folderId}`;
+    } else {
+      form.removeAttribute("action");
+    }
+  });
+</script>
+
+</body>
+</html>

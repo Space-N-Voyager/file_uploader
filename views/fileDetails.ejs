@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File Details</title>
+</head>
+<body>
+  <h2>File Details</h2>
+
+  <p><strong>Name:</strong> <%= file.name %></p>
+  <p><strong>Size:</strong> <%= file.size %></p>
+  <p><strong>Uploaded:</strong> <%= file.createdAt.toDateString() %></p>
+
+  <a href="/files/<%= file.id %>/download">Download</a>
+</body>
+</html>
